@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TierraMinoki — Guía y Wiki del Servidor</title>
+  <meta name="description" content="TierraMinoki: servidor de Minecraft Survival 100% gratis, cross-play (Java, Bedrock y iPhone/iPad) y punto de reunión abierto para comunidades y amigos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #141517;
+      --bg-sidebar: #141517;
+      --bg-surface: #1b1d20;
+      --bg-surface-hover: #22252a;
+      --bg-elevated: #202226;
+      --border: #272a30;
+      --border-hover: #3b4049;
+      --text-primary: #f3f4f6;
+      --text-secondary: #a1a7b3;
+      --text-muted: #717784;
+      --accent: #5b8def;
+      --accent-soft: rgba(91, 141, 239, 0.12);
+      --accent-border: rgba(91, 141, 239, 0.35);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.10);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.10);
+      --sidebar-width: 280px;
+      --header-height: 58px;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.875em;
+      background: #23262c;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Mobile top bar */
+    .mobile-topbar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(20, 21, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+    }
+
+    .mobile-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: transform 0.22s ease;
+    }
+
+    .sidebar-header {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6 0%, #22c55e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    /* Live server pill in sidebar */
+    .server-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .server-pill:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .status-dot.online {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+    }
+
+    .status-dot.offline {
+      background: var(--red);
+    }
+
+    .status-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-players {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      background: #23262c;
+      padding: 1px 6px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    /* Search button in sidebar */
+    .search-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .search-trigger:hover {
+      border-color: var(--border-hover);
+      color: var(--text-secondary);
+    }
+
+    .search-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #23262c;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 24px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb {
+      background: #262930;
+      border-radius: 99px;
+    }
+
+    .nav-group {
+      margin-bottom: 4px;
+    }
+
+    .nav-item-row {
+      display: flex;
+      align-items: center;
+      border-radius: 8px;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .nav-item-row:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-item-row.active {
+      background: var(--accent-soft);
+    }
+
+    .nav-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      font-size: 0.89rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
+      min-width: 0;
+    }
+
+    .nav-item-row:hover .nav-link {
+      color: var(--text-primary);
+    }
+
+    .nav-item-row.active .nav-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-emoji {
+      width: 20px;
+      text-align: center;
+      font-size: 0.96rem;
+      flex-shrink: 0;
+    }
+
+    .nav-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-chevron-btn {
+      width: 28px;
+      height: 28px;
+      margin-right: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, color 0.14s, background 0.14s;
+      flex-shrink: 0;
+    }
+
+    .nav-chevron-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-group.open > .nav-item-row .nav-chevron-btn {
+      transform: rotate(90deg);
+    }
+
+    .nav-item-row.active .nav-chevron-btn {
+      color: var(--accent);
+    }
+
+    .nav-children {
+      display: none;
+      margin-left: 19px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    .nav-group.open > .nav-children {
+      display: block;
+    }
+
+    .nav-children .nav-link {
+      padding: 6.5px 10px;
+      font-size: 0.855rem;
+    }
+
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .discord-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #5865F2;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: filter 0.15s;
+    }
+
+    .discord-btn:hover {
+      filter: brightness(1.08);
+      text-decoration: none;
+    }
+
+    .sidebar-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Overlay for mobile drawer */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 45;
+    }
+
+    .sidebar-overlay.visible {
+      display: block;
+    }
+
+    /* Main Content */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      justify-content: center;
+      padding: 44px 36px 80px;
+      min-width: 0;
+    }
+
+    .content-container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    /* Page Header */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .page-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .page-emoji {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .copy-page-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .copy-page-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .page-lead {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    /* Prose typography */
+    .page-body h2 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.015em;
+    }
+
+    .page-body h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    .page-body p {
+      color: #d1d5db;
+      margin-bottom: 14px;
+    }
+
+    .page-body ul,
+    .page-body ol {
+      margin-left: 22px;
+      margin-bottom: 16px;
+      color: #d1d5db;
+    }
+
+    .page-body li {
+      margin-bottom: 8px;
+    }
+
+    .page-body li strong {
+      color: #ffffff;
+    }
+
+    /* GitBook Link Cards */
+    .link-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .link-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      text-decoration: none;
+    }
+
+    .link-card-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .link-card-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .link-card-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #ffffff;
+      display: block;
+    }
+
+    .link-card-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .link-card-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .link-card:hover .link-card-arrow {
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+
+    /* Callouts */
+    .callout {
+      display: flex;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      margin: 18px 0;
+      font-size: 0.93rem;
+    }
+
+    .callout.info {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .callout.success {
+      background: var(--green-soft);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .callout.warn {
+      background: var(--amber-soft);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .callout.danger {
+      background: var(--red-soft);
+      border-color: rgba(248, 113, 113, 0.3);
+    }
+
+    .callout-icon {
+      font-size: 1.15rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .callout-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Connection IP Grid */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+
+    .connect-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .connect-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .connect-badge.java {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .connect-badge.bedrock {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .connect-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #121315;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .connect-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #ffffff;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .mini-copy-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .mini-copy-btn:hover {
+      background: var(--bg-surface-hover);
+      color: #ffffff;
+      border-color: var(--border-hover);
+    }
+
+    .mini-copy-btn.copied {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .connect-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: #d1d5db;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Accordion FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    details.faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-hover);
+    }
+
+    details.faq-item summary {
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+      color: var(--accent);
+    }
+
+    details.faq-item .faq-answer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    /* Pill Tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 22px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Footer Prev / Next */
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pager-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+    }
+
+    .pager-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      text-decoration: none;
+    }
+
+    .pager-card.next {
+      text-align: right;
+      grid-column: 2;
+    }
+
+    .pager-dir {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .pager-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Search Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 80px 16px 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .search-modal {
+      width: 100%;
+      max-width: 560px;
+      background: #1a1c20;
+      border: 1px solid var(--border-hover);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-results {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .search-result-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .search-result-item:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .search-empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #23262c;
+      border: 1px solid var(--border-hover);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .mobile-topbar {
+        display: flex;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-wrapper {
+        margin-left: 0;
+        padding: calc(var(--header-height) + 28px) 18px 64px;
+      }
+
+      .page-title {
+        font-size: 1.55rem;
+      }
+
+      .page-emoji {
+        font-size: 1.65rem;
+      }
+
+      .connect-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .pager-card.next {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra superior para celular -->
+  <header class="mobile-topbar">
+    <div class="mobile-topbar-left">
+      <button class="icon-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="brand" href="#bienvenida">
+        <span class="brand-logo">🌿</span>
+        <span>TierraMinoki</span>
+      </a>
+    </div>
+    <button class="icon-btn" id="mobileSearchBtn" aria-label="Buscar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Menú lateral estilo GitBook -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <a class="brand" href="#bienvenida">
+            <span class="brand-logo">🌿</span>
+            <span>
+              TierraMinoki
+              <span class="brand-sub">100% Gratis · Cross-Play</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="server-pill" id="serverStatusPill" title="Haz clic para copiar la IP">
+          <div class="status-left">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text" id="statusText">Comprobando servidor...</span>
+          </div>
+          <span class="status-players" id="statusPlayers">--</span>
+        </div>
+
+        <button class="search-trigger" id="openSearchBtn">
+          <span class="search-trigger-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Buscar en la guía...
+          </span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Navegación principal"></nav>
+
+      <div class="sidebar-footer">
+        <a class="discord-btn" id="discordLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+          Unirse al Discord
+        </a>
+        <div class="sidebar-note">Sin tienda · Sin pay-to-win · Solo diversión</div>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-wrapper">
+      <article class="content-container">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <div class="page-header">
+          <div class="page-title-wrap">
+            <span class="page-emoji" id="pageEmoji"></span>
+            <h1 class="page-title" id="pageTitle"></h1>
+          </div>
+          <button class="copy-page-btn" id="copyPageBtn" title="Copiar enlace directo a esta sección">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyPageLabel">Copiar link</span>
+          </button>
+        </div>
+
+        <p class="page-lead" id="pageLead"></p>
+        <div class="page-body" id="pageBody"></div>
+        <nav class="page-footer" id="pageFooter" aria-label="Paginación"></nav>
+      </article>
+    </main>
+  </div>
+
+  <!-- Buscador rápido (Ctrl + K) -->
+  <div class="modal-backdrop" id="searchModal">
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Buscar en TierraMinoki">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#717784" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Buscar reglas, IP, puerto, banco, comandos..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN RÁPIDA DE TIERRAMINOKI
+    // Edita estos valores aquí para actualizar toda la página automáticamente.
+    // =========================================================================
+    const SITE_CONFIG = {
+      serverName: "TierraMinoki",
+      serverIp: "TierraMinoki.rialonz.com",
+      bedrockPort: "25582",
+      javaVersion: "1.21+ / 26.x (Java y Bedrock)",
+      discordInvite: "https://discord.gg/TU-INVITACION", // <-- Cambia esto por tu link real de Discord
+      staffList: [
+        { role: "Fundador / Administración", members: "Leo (@ouhleon)", desc: "Mantenimiento técnico, eventos, respaldos y resolución de conflictos graves." },
+        { role: "Moderación", members: "Staff de la comunidad", desc: "Ayuda a jugadores nuevos, revisión de reportes de grifeo y buen ambiente en el chat." }
+      ]
+    };
+
+    // =========================================================================
+    // ESTRUCTURA DEL MENÚ LATERAL (idéntico al estilo GitBook)
+    // =========================================================================
+    const NAV_TREE = [
+      {
+        id: "bienvenida",
+        label: "Inicio",
+        emoji: "🏡",
+        defaultOpen: true,
+        children: [
+          { id: "como-entrar", label: "Entrando a TierraMinoki", emoji: "😊" },
+          { id: "herramientas", label: "Herramientas útiles", emoji: "⚙️" }
+        ]
+      },
+      {
+        id: "comunidades",
+        label: "Comunidades y Amigos",
+        emoji: "🎮",
+        defaultOpen: true,
+        children: [
+          { id: "faq", label: "Preguntas Frecuentes", emoji: "💬" }
+        ]
+      },
+      {
+        id: "seguridad",
+        label: "Seguridad",
+        emoji: "⚠️"
+      },
+      {
+        id: "reglas-hub",
+        label: "Entendiendo las reglas",
+        emoji: "🚨",
+        defaultOpen: true,
+        children: [
+          { id: "reglamento", label: "Reglamento del servidor", emoji: "📕" },
+          { id: "staff", label: "Staff y Soporte", emoji: "👥" }
+        ]
+      },
+      {
+        id: "economia",
+        label: "Economía del servidor",
+        emoji: "🪙"
+      },
+      {
+        id: "skins",
+        label: "Skins",
+        emoji: "👕"
+      },
+      {
+        id: "survival",
+        label: "Survival y Extras",
+        emoji: "🪓"
+      }
+    ];
+
+    // Helper para generar el bloque interactivo de IP y Puerto
+    function renderConnectCards() {
+      return `
+        <div class="connect-grid">
+          <div class="connect-card">
+            <span class="connect-badge java">☕ Minecraft Java (PC)</span>
+            <div class="connect-field">
+              <span class="connect-value">${SITE_CONFIG.serverIp}</span>
+              <button class="mini-copy-btn" data-copy="${SITE_CONFIG.serverIp}">Copiar</button>
+            </div>
+            <div class="connect-hint">No necesitas escribir puerto. Solo pega la dirección y entra directo.</div>
+          </div>
+
+          <div class="connect-card">
+            <span class="connect-badge bedrock">📱 Bedrock / iPhone / Android / PC</span>
+            <div class="connect-field">
+              <span class="connect-value">${SITE_CONFIG.serverIp}</span>
+              <button class="mini-copy-btn" data-copy="${SITE_CONFIG.serverIp}">Copiar IP</button>
+            </div>
+            <div class="connect-field">
+              <span class="connect-value">Puerto: ${SITE_CONFIG.bedrockPort}</span>
+              <button class="mini-copy-btn" data-copy="${SITE_CONFIG.bedrockPort}">Copiar puerto</button>
+            </div>
+            <div class="connect-hint">Borra el puerto <code>19132</code> por defecto y pon <code>${SITE_CONFIG.bedrockPort}</code>.</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Helper para generar tarjetas estilo GitBook
+    function renderLinkCards(items) {
+      return `
+        <div class="link-card-list">
+          ${items.map(item => `
+            <a class="link-card" href="#${item.id}">
+              <span class="link-card-left">
+                <span class="link-card-icon">${item.emoji}</span>
+                <span>
+                  <span class="link-card-title">${item.title}</span>
+                  ${item.desc ? `<span class="link-card-desc">${item.desc}</span>` : ""}
+                </span>
+              </span>
+              <svg class="link-card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // CONTENIDO DE CADA PÁGINA
+    // =========================================================================
+    const PAGES = {
+      "bienvenida": {
+        section: "Inicio",
+        emoji: "🏡",
+        title: "Bienvenido a TierraMinoki",
+        lead: "Un servidor de Minecraft Survival 100% gratis pensado como punto de reunión: como tener una Xbox en tu casa e invitar a todo tu barrio a jugar, sin importar si tus amigos invitan a sus propios amigos.",
+        keywords: "inicio bienvenida gratis xbox barrio amigos ip conectar crossplay",
+        body: () => `
+          <div class="tag-row">
+            <span class="tag">✅ 100% Gratis</span>
+            <span class="tag">🚫 Cero tienda / Sin Pay-to-Win</span>
+            <span class="tag">🌍 Java + Bedrock + iPhone/iPad</span>
+            <span class="tag">🤝 Puertas abiertas a comunidades</span>
+          </div>
+
+          <div class="callout success">
+            <span class="callout-icon">🎮</span>
+            <div class="callout-content">
+              <p><strong>Aquí nadie paga por ventajas.</strong> En TierraMinoki no existe tienda ni rangos VIP de pago. Todo lo que construyes, consigues o ganas en la economía sale únicamente de jugar y pasarla bien con tu gente.</p>
+            </div>
+          </div>
+
+          <h2>Conexión rápida</h2>
+          ${renderConnectCards()}
+
+          <h2>Explora la guía</h2>
+          ${renderLinkCards([
+            { id: "como-entrar", emoji: "😊", title: "Entrando a TierraMinoki", desc: "Guía paso a paso para Java, Android, PC Bedrock, iPhone y iPad." },
+            { id: "comunidades", emoji: "🎮", title: "Trae a tu comunidad o grupo de amigos", desc: "Cómo instalarse con tu squad y compartir el mundo con otros grupos." },
+            { id: "reglas-hub", emoji: "🚨", title: "Entendiendo las reglas", desc: "Convivencia básica para que la casa siempre esté en paz." },
+            { id: "economia", emoji: "🪙", title: "Economía y Banco Minoki", desc: "Monedas, billetes físicos, transferencias y comercio entre jugadores." }
+          ])}
+        `
+      },
+
+      "como-entrar": {
+        section: "Inicio",
+        emoji: "😊",
+        title: "Entrando a TierraMinoki",
+        lead: "Puedes jugar con tus amigos sin importar si están en PC (Java o Bedrock), Android, iPhone o iPad. Todos comparten exactamente el mismo mundo.",
+        keywords: "conectar ip puerto 25582 iphone ios ipad android bedrock java floodgate entrar",
+        body: () => `
+          ${renderConnectCards()}
+
+          <h2>Pasos para Minecraft Java (PC)</h2>
+          <ol>
+            <li>Abre Minecraft Java Edition y entra a <strong>Multijugador</strong>.</li>
+            <li>Haz clic en <strong>Añadir servidor</strong>.</li>
+            <li>En <strong>Dirección del servidor</strong> pega <code>${SITE_CONFIG.serverIp}</code> y guarda.</li>
+            <li>Al entrar por primera vez, protege tu cuenta con <code>/register &lt;contraseña&gt; &lt;contraseña&gt;</code>.</li>
+          </ol>
+
+          <h2>Pasos para Bedrock (iPhone, iPad, Android y Windows)</h2>
+          <ol>
+            <li>Abre Minecraft Bedrock, ve a <strong>Jugar → Servidores → Añadir servidor</strong>.</li>
+            <li><strong>Nombre del servidor:</strong> <code>TierraMinoki</code></li>
+            <li><strong>Dirección del servidor:</strong> <code>${SITE_CONFIG.serverIp}</code></li>
+            <li><strong>Puerto:</strong> borra <code>19132</code> y escribe <strong><code>${SITE_CONFIG.bedrockPort}</code></strong>.</li>
+            <li>Guarda y dale a <strong>Unirse al servidor</strong>.</li>
+          </ol>
+
+          <div class="callout info">
+            <span class="callout-icon">📱</span>
+            <div class="callout-content">
+              <p><strong>Nota para jugadores de Bedrock:</strong> tu nombre dentro del juego aparecerá con un punto al principio (por ejemplo <code>.TuNombre</code>). Es totalmente normal y sirve para que tu cuenta nunca choque con un jugador de Java.</p>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <span class="callout-icon">🔌</span>
+            <div class="callout-content">
+              <p><strong>¿No te deja conectar desde celular?</strong> Revisa dos cosas: que hayas cambiado el puerto <code>19132</code> por <code>${SITE_CONFIG.bedrockPort}</code> y que no hayas dejado espacios al final de la IP al copiar y pegar.</p>
+            </div>
+          </div>
+        `
+      },
+
+      "herramientas": {
+        section: "Inicio",
+        emoji: "⚙️",
+        title: "Herramientas útiles",
+        lead: "Comandos prácticos y extras que tienes disponibles gratis desde tu primer minuto en el servidor.",
+        keywords: "comandos home sethome tpa spawn voice chat voz tumbas graves cuadros imageframe",
+        body: () => `
+          <h2>Comandos básicos de supervivencia</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Comando</th>
+                  <th>Para qué sirve</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/spawn</code></td><td>Te regresa al punto de inicio del servidor.</td></tr>
+                <tr><td><code>/sethome &lt;nombre&gt;</code></td><td>Guarda la ubicación de tu base o casa.</td></tr>
+                <tr><td><code>/home &lt;nombre&gt;</code></td><td>Te teletransporta a tu casa guardada.</td></tr>
+                <tr><td><code>/tpa &lt;jugador&gt;</code></td><td>Envía solicitud para teletransportarte hacia un amigo.</td></tr>
+                <tr><td><code>/tpaccept</code> / <code>/tpdeny</code></td><td>Acepta o rechaza una solicitud de teletransporte.</td></tr>
+                <tr><td><code>/msg &lt;jugador&gt; &lt;texto&gt;</code></td><td>Envía un mensaje privado dentro del juego.</td></tr>
+                <tr><td><code>/banco</code></td><td>Abre o consulta las opciones del Banco Minoki.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Chat de voz de proximidad (opcional)</h2>
+          <p>El servidor cuenta con soporte para <strong>Simple Voice Chat</strong>. Si juegas en Java con el mod instalado, podrás hablar con quienes estén cerca de ti dentro del mundo como si estuvieran en la misma sala. No es obligatorio para jugar.</p>
+
+          <h2>Tumbas al morir</h2>
+          <p>Si mueres explorando o en una cueva, tus objetos quedan resguardados en una tumba en lugar de desaparecer tirados en el suelo al instante, para que tengas oportunidad de volver por tus cosas con calma.</p>
+
+          <h2>Cuadros personalizados</h2>
+          <p>Con el sistema de mapas e imágenes puedes decorar tu casa o la sede de tu comunidad con pósters y cuadros personalizados dentro del juego.</p>
+        `
+      },
+
+      "comunidades": {
+        section: "Comunidades y Amigos",
+        emoji: "🎮",
+        title: "Comunidades y Amigos",
+        lead: "TierraMinoki no es un servidor cerrado ni comercial: es un punto de encuentro abierto para que distintos grupos de amigos y comunidades convivan en el mismo mundo.",
+        keywords: "comunidades amigos barrio xbox gratis invitar grupo clan pueblo",
+        body: () => `
+          <div class="callout info">
+            <span class="callout-icon">🛋️</span>
+            <div class="callout-content">
+              <p><strong>La filosofía de la casa:</strong> imagina que alguien pone la consola en su sala e invita a todo el barrio a jugar. Si tú llegas con tus amigos, y tus amigos traen a otros amigos o a gente de otro Discord, todos son bienvenidos mientras cuiden la casa y respeten a los demás.</p>
+            </div>
+          </div>
+
+          <h2>Qué puedes hacer con tu grupo</h2>
+          <ul>
+            <li><strong>Traer a quien quieras:</strong> pasa la IP (<code>${SITE_CONFIG.serverIp}</code>) y esta guía a tus amigos o a tu comunidad sin tener que pedir permisos ni llenar formularios.</li>
+            <li><strong>Fundar tu propio pueblo o base:</strong> pueden instalarse juntos en una zona del mapa, armar su estética, crear tiendas internas con economía del juego y organizar sus propios proyectos.</li>
+            <li><strong>Mezclarse o ir a su ritmo:</strong> pueden jugar tranquilos en su zona o hacer alianzas, intercambios y eventos con otros grupos que también viven en el servidor.</li>
+          </ul>
+
+          <h2>¿Por qué no tenemos tienda?</h2>
+          <p>Porque vender rangos, kits o dinero rompe la gracia de un survival entre amigos. Aquí no existen ventajas pagadas: el único requisito para crecer es jugar, construir y pasar un buen rato.</p>
+
+          ${renderLinkCards([
+            { id: "faq", emoji: "💬", title: "Preguntas Frecuentes", desc: "Respuestas rápidas sobre versiones, invitaciones, seguridad y cómo funciona todo." },
+            { id: "reglamento", emoji: "📕", title: "Reglamento del servidor", desc: "Las reglas básicas de convivencia entre comunidades." }
+          ])}
+        `
+      },
+
+      "faq": {
+        section: "Comunidades y Amigos",
+        emoji: "💬",
+        title: "Preguntas Frecuentes",
+        lead: "Dudas comunes que suelen tener los jugadores nuevos antes o justo después de entrar.",
+        keywords: "faq preguntas frecuentes dudas gratis premium celular iphone perder cosas",
+        body: () => `
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>¿De verdad es 100% gratis? ¿No venden rangos ni llaves?</summary>
+              <div class="faq-answer">Sí, completamente gratis. No hay tienda, no vendemos rangos VIP ni ítems con dinero real. Todos jugamos en igualdad de condiciones.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Puedo invitar a mis amigos o a gente de otra comunidad / Discord?</summary>
+              <div class="faq-answer">¡Claro que sí! Esa es justo la idea principal de TierraMinoki: que sea un punto de reunión abierto donde distintas comunidades y grupos de amigos puedan jugar juntos. Solo asegúrate de que conozcan las reglas básicas de respeto.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Puedo entrar desde iPhone, iPad, Android o PC Bedrock?</summary>
+              <div class="faq-answer">Sí. El servidor tiene soporte cross-play completo. Solo agrega <code>${SITE_CONFIG.serverIp}</code> y cambia el puerto a <code>${SITE_CONFIG.bedrockPort}</code>.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Necesito cuenta premium de Minecraft para jugar?</summary>
+              <div class="faq-answer">No es obligatorio. El servidor admite jugadores con cuenta oficial y también cuenta con sistema de inicio de sesión protegido (<code>/register</code> y <code>/login</code>) para cuidar los inventarios de todos.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Qué pasa si alguien me roba o rompe mi casa mientras no estoy?</summary>
+              <div class="faq-answer">El servidor registra cada bloque roto, colocado e interacción con cofres. Si alguien hace grifeo o roba sin permiso, avisa al Staff en Discord con tus coordenadas para revisar el historial, sancionar al responsable y restaurar los daños.</div>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Se pierden mis cosas al instante si muero?</summary>
+              <div class="faq-answer">No, contamos con sistema de tumbas que resguarda tus ítems en el lugar donde moriste para que puedas regresar por ellos.</div>
+            </details>
+          </div>
+        `
+      },
+
+      "seguridad": {
+        section: "Seguridad",
+        emoji: "⚠️",
+        title: "Seguridad de tu cuenta y tus cosas",
+        lead: "Cuidar tu cuenta toma 10 segundos y evita dolores de cabeza con tus construcciones e inventario.",
+        keywords: "seguridad contraseña register login authme robo grifeo coreprotect proteger",
+        body: () => `
+          <h2>Protege tu acceso (Login)</h2>
+          <p>La primera vez que entras con tu nombre de usuario, el servidor te pedirá registrar una contraseña:</p>
+          <ul>
+            <li><strong>Registro inicial:</strong> <code>/register &lt;tuContraseña&gt; &lt;tuContraseña&gt;</code></li>
+            <li><strong>Cada vez que vuelvas a entrar:</strong> <code>/login &lt;tuContraseña&gt;</code></li>
+            <li><strong>Cambiar tu contraseña:</strong> <code>/changepassword &lt;actual&gt; &lt;nueva&gt;</code></li>
+          </ul>
+
+          <div class="callout danger">
+            <span class="callout-icon">🔒</span>
+            <div class="callout-content">
+              <p><strong>Nunca uses la misma contraseña</strong> que usas en tu correo, Discord o redes sociales. Elige una contraseña única para Minecraft y no la compartas con nadie — ni siquiera el Staff te la va a pedir jamás.</p>
+            </div>
+          </div>
+
+          <h2>Protección contra grifeos y robos</h2>
+          <ul>
+            <li><strong>Historial de bloques (CoreProtect):</strong> todo bloque roto, puesto o cofre abierto queda registrado con fecha y jugador. Si alguien daña tu base, se puede revertir exactamente como estaba.</li>
+            <li><strong>Respeta las zonas protegidas:</strong> si construyes en grupo, acuerden bien quién tiene permisos en su terreno antes de agregar desconocidos.</li>
+            <li><strong>¿Sufriste un robo o grifeo?</strong> No destruyas la escena ni intentes "vengarte" rompiendo otra base; toma las coordenadas (<code>X, Y, Z</code>) y repórtalo directo en Discord para que podamos revertirlo rápido.</li>
+          </ul>
+        `
+      },
+
+      "reglas-hub": {
+        section: "Entendiendo las reglas",
+        emoji: "🚨",
+        title: "Entendiendo las reglas",
+        lead: "Es importante que entiendas cómo funcionan las reglas del servidor, quién conforma el Staff y cómo cuidamos la convivencia entre todos los grupos.",
+        keywords: "reglas reglamento staff soporte convivencia normas",
+        body: () => `
+          ${renderLinkCards([
+            { id: "reglamento", emoji: "📕", title: "Reglamento del servidor", desc: "Normas claras sobre respeto, grifeo, hacks, PvP y rendimiento del mundo." },
+            { id: "staff", emoji: "👥", title: "Staff y Soporte", desc: "Quién administra TierraMinoki y cómo pedir ayuda si surge un problema." },
+            { id: "seguridad", emoji: "⚠️", title: "Seguridad y Reportes", desc: "Cómo proteger tu cuenta y reportar robos o daños a tu base." }
+          ])}
+
+          <div class="callout info">
+            <span class="callout-icon">🤝</span>
+            <div class="callout-content">
+              <p><strong>Resumen en una frase:</strong> usa el sentido común. Si tu diversión depende de arruinarle el juego a otra persona o a otra comunidad, aquí no va.</p>
+            </div>
+          </div>
+        `
+      },
+
+      "reglamento": {
+        section: "Entendiendo las reglas",
+        emoji: "📕",
+        title: "Reglamento del servidor",
+        lead: "Reglas cortas, claras y directas para que cualquier grupo que llegue pueda jugar a gusto sin dramas.",
+        keywords: "reglamento normas prohibido hacks xray grifeo robo pvp spam lag ban",
+        body: () => `
+          <h2>1. Convivencia y respeto</h2>
+          <ul>
+            <li><strong>Cero toxicidad pesada:</strong> las bromas entre amigos se entienden, pero el acoso, discriminación, amenazas o filtrar datos personales (doxing) significan expulsión inmediata.</li>
+            <li><strong>Respeta a las demás comunidades:</strong> si otro grupo armó su pueblo o proyecto, no entres a molestarlos ni arruinar su zona.</li>
+            <li><strong>Chat limpio:</strong> evita hacer spam repetitivo o saturar el chat con publicidad no deseada.</li>
+          </ul>
+
+          <h2>2. Juego limpio (Cero ventajas injustas)</h2>
+          <ul>
+            <li><strong>Prohibidos los clientes modificados de trampa:</strong> nada de KillAura, Fly, Speed, X-Ray, auto-clickers de combate o mods que te den ventaja injusta en recursos o PvP.</li>
+            <li><strong>Prohibido duplicar ítems o explotar bugs:</strong> si encuentras un fallo en un plugin o en la economía, avísalo en Discord en lugar de aprovechártelo.</li>
+            <li><strong>Mods visuales permitidos:</strong> OptiFine, Sodium, Iris, shaders, minimapas sin radar de jugadores/cuevas y Simple Voice Chat están totalmente permitidos.</li>
+          </ul>
+
+          <h2>3. Construcciones, robos y PvP</h2>
+          <ul>
+            <li><strong>No grifear ni robar:</strong> romper bases ajenas, quemar construcciones, saquear cofres o matar mascotas/aldeanos de otros jugadores está prohibido, incluso si la casa no tiene protección puesta.</li>
+            <li><strong>PvP solo si ambos aceptan:</strong> no mates a jugadores desprevenidos ni hagas trampas de <code>/tpa</code> para matar gente y quedarte sus cosas.</li>
+            <li><strong>Cuida el rendimiento:</strong> evita construir máquinas de lag, relojes infinitos de redstone encendidos sin uso o granjas con cientos de entidades amontonadas en un solo chunk.</li>
+          </ul>
+
+          <div class="callout warn">
+            <span class="callout-icon">⚖️</span>
+            <div class="callout-content">
+              <p><strong>Sobre las sanciones:</strong> primero se busca resolver hablando cuando se trata de malentendidos menores. Sin embargo, los hacks, el grifeo intencional y el acoso se sancionan sin rodeos con suspensión o baneo permanente.</p>
+            </div>
+          </div>
+        `
+      },
+
+      "staff": {
+        section: "Entendiendo las reglas",
+        emoji: "👥",
+        title: "Staff y Soporte",
+        lead: "Quién se encarga de mantener el servidor encendido, estable y en paz, y cómo contactarnos cuando necesites apoyo.",
+        keywords: "staff admin moderadores contacto discord ayuda soporte",
+        body: () => `
+          <h2>Equipo del servidor</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rol</th>
+                  <th>Encargados</th>
+                  <th>Funciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${SITE_CONFIG.staffList.map(row => `
+                  <tr>
+                    <td><strong>${row.role}</strong></td>
+                    <td>${row.members}</td>
+                    <td>${row.desc}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Cómo pedir ayuda o reportar algo</h2>
+          <ol>
+            <li>Entra a nuestro servidor de Discord usando el botón del menú lateral.</li>
+            <li>Explica qué ocurrió de forma breve e incluye <strong>tu usuario de Minecraft</strong> y las <strong>coordenadas</strong> si se trata de un daño en el mapa.</li>
+            <li>Si puedes adjuntar captura o video corto (por ejemplo, de un bug o alguien usando hacks), nos ayuda a resolverlo mucho más rápido.</li>
+          </ol>
+
+          <div class="callout info">
+            <span class="callout-icon">💡</span>
+            <div class="callout-content">
+              <p><strong>Sugerencias bienvenidas:</strong> como este es un punto de reunión de amigos, siempre escuchamos ideas de eventos, mejoras o ajustes que hagan más divertido el survival.</p>
+            </div>
+          </div>
+        `
+      },
+
+      "economia": {
+        section: "Economía del servidor",
+        emoji: "🪙",
+        title: "Economía y Banco Minoki",
+        lead: "Todo el dinero de TierraMinoki se gana y circula jugando. Contamos con sistema bancario y billetes/monedas físicas para comerciar entre jugadores y comunidades.",
+        keywords: "economia banco minoki dinero billetes monedas transferir retirar fajo comision comercio",
+        body: () => `
+          <div class="callout success">
+            <span class="callout-icon">🏦</span>
+            <div class="callout-content">
+              <p><strong>100% economía de juego:</strong> el dinero no se compra con dinero real. Todo el saldo se genera dentro del survival y sirve para intercambiar materiales, pagar servicios entre jugadores o mover comercio entre pueblos.</p>
+            </div>
+          </div>
+
+          <h2>Cómo funciona el Banco Minoki</h2>
+          <p>Tu saldo vive en tu cuenta bancaria, pero también puedes convertirlo en <strong>monedas y billetes físicos</strong> dentro del inventario para pagar en mano, guardar en bóvedas o intercambiar con amigos.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Acción / Comando</th>
+                  <th>Descripción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/banco</code></td><td>Consulta tu saldo y accede al menú principal del Banco Minoki.</td></tr>
+                <tr><td><strong>Retirar efectivo</strong></td><td>Convierte saldo de tu cuenta en monedas, billetes o fajos físicos en tu inventario.</td></tr>
+                <tr><td><strong>Depositar efectivo</strong></td><td>Sostén un billete o moneda y haz clic derecho (o Shift + clic derecho para depositar todo el stack) para regresarlo a tu cuenta.</td></tr>
+                <tr><td><strong>Transferencias</strong></td><td>Envía saldo directo a otro jugador conectado; las transferencias digitales aplican una pequeña comisión del <strong>2%</strong> para mantener estable la economía.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Consejos para manejar tu dinero</h2>
+          <ul>
+            <li><strong>Guarda tus ahorros en el banco:</strong> llevar fajos físicos en la mano es genial para comerciar en persona, pero si vas a explorar cuevas peligrosas mejor deposítalo antes.</li>
+            <li><strong>Comercio entre comunidades:</strong> cualquier grupo puede armar su mercado o puesto de intercambio para vender granjas, bloques raros o servicios de construcción.</li>
+          </ul>
+        `
+      },
+
+      "skins": {
+        section: "Skins",
+        emoji: "👕",
+        title: "Skins y Personalización",
+        lead: "Luce tu estilo dentro del servidor tanto si entras desde Java como desde Bedrock.",
+        keywords: "skins apariencia personalizar bedrock java personaje",
+        body: () => `
+          <h2>Cómo se ven las skins en TierraMinoki</h2>
+          <ul>
+            <li><strong>Jugadores de Java (cuenta oficial):</strong> tu skin se carga automáticamente tal como la tienes configurada en tu perfil de Minecraft.</li>
+            <li><strong>Jugadores de Bedrock (iPhone, Android, Windows):</strong> Geyser y Floodgate sincronizan tu skin automáticamente para que los jugadores de Java también puedan verla correctamente dentro del mundo.</li>
+            <li><strong>Si cambias de skin:</strong> desconéctate y vuelve a entrar al servidor para que el resto de jugadores vea el cambio actualizado.</li>
+          </ul>
+
+          <div class="callout info">
+            <span class="callout-icon">✨</span>
+            <div class="callout-content">
+              <p><strong>Respeto visual:</strong> evita usar skins ofensivas o con contenido inapropiado; recuerda que en el servidor conviven distintos grupos y edades.</p>
+            </div>
+          </div>
+        `
+      },
+
+      "survival": {
+        section: "Survival y Extras",
+        emoji: "🪓",
+        title: "Survival y Extras",
+        lead: "Un survival clásico mejorado con detalles cómodos para que jugar en grupo sea más fluido sin perder la esencia de Minecraft.",
+        keywords: "survival mecanicas mundo protecciones eventos explorar jugar",
+        body: () => `
+          <h2>Qué hace especial al survival de TierraMinoki</h2>
+          <ul>
+            <li><strong>Cross-play real:</strong> juega en el mismo mundo con amigos de PC, celular o tablet sin necesidad de que todos compren la misma versión.</li>
+            <li><strong>Economía física con Banco Minoki:</strong> billetes y monedas personalizadas para hacer tratos reales cara a cara.</li>
+            <li><strong>Tumbas de protección:</strong> explora el Nether o el End sin miedo a perder todo tu equipo en un segundo por despawn.</li>
+            <li><strong>Chat de voz opcional y decoración:</strong> proximidad de voz para quienes usan mod en Java y cuadros personalizados para darle personalidad a tus bases.</li>
+            <li><strong>Sin resets sorpresa:</strong> avisamos con tiempo en Discord antes de cualquier mantenimiento importante o evento especial.</li>
+          </ul>
+
+          <h2>¿Listo para caer a jugar?</h2>
+          ${renderLinkCards([
+            { id: "como-entrar", emoji: "😊", title: "Ver IP y pasos para entrar", desc: "Copia la dirección para Java o Bedrock y únete en menos de un minuto." },
+            { id: "comunidades", emoji: "🎮", title: "Invita a tu comunidad", desc: "Comparte esta página con tus amigos para que se unan al mundo." }
+          ])}
+        `
+      }
+    };
+
+    // =========================================================================
+    // MOTOR DE NAVEGACIÓN, BÚSQUEDA Y ESTADO EN VIVO
+    // =========================================================================
+    const flatPages = [];
+    function flattenNav(nodes) {
+      nodes.forEach(node => {
+        flatPages.push(node.id);
+        if (node.children) flattenNav(node.children);
+      });
+    }
+    flattenNav(NAV_TREE);
+
+    // Estado de grupos desplegables
+    const openGroups = new Set(
+      NAV_TREE.filter(n => n.defaultOpen).map(n => n.id)
+    );
+
+    const sidebarNav = document.getElementById("sidebarNav");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+    const breadcrumbEl = document.getElementById("breadcrumb");
+    const pageEmojiEl = document.getElementById("pageEmoji");
+    const pageTitleEl = document.getElementById("pageTitle");
+    const pageLeadEl = document.getElementById("pageLead");
+    const pageBodyEl = document.getElementById("pageBody");
+    const pageFooterEl = document.getElementById("pageFooter");
+    const toastEl = document.getElementById("toast");
+
+    // Configurar botón de Discord
+    const discordBtn = document.getElementById("discordLinkBtn");
+    if (SITE_CONFIG.discordInvite && !SITE_CONFIG.discordInvite.includes("TU-INVITACION")) {
+      discordBtn.href = SITE_CONFIG.discordInvite;
+    } else {
+      discordBtn.href = "#staff";
+      discordBtn.removeAttribute("target");
+      discordBtn.addEventListener("click", () => {
+        showToast("Actualiza el link de Discord en SITE_CONFIG dentro de index.html");
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg || `Copiado: ${text}`);
+        return true;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg || `Copiado: ${text}`);
+        return true;
+      }
+    }
+
+    function getCurrentPageId() {
+      const hash = window.location.hash.replace(/^#/, "").trim();
+      return PAGES[hash] ? hash : "bienvenida";
+    }
+
+    function ensureParentOpen(pageId) {
+      NAV_TREE.forEach(group => {
+        if (group.id === pageId && group.children) {
+          openGroups.add(group.id);
+        }
+        if (group.children && group.children.some(c => c.id === pageId)) {
+          openGroups.add(group.id);
+        }
+      });
+    }
+
+    function renderSidebar(activeId) {
+      const chevronSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+      sidebarNav.innerHTML = NAV_TREE.map(group => {
+        const hasChildren = Array.isArray(group.children) && group.children.length > 0;
+        const isOpen = openGroups.has(group.id);
+        const isActive = group.id === activeId;
+
+        return `
+          <div class="nav-group ${isOpen ? "open" : ""}" data-group="${group.id}">
+            <div class="nav-item-row ${isActive ? "active" : ""}">
+              <button class="nav-link" data-page="${group.id}">
+                <span class="nav-emoji">${group.emoji}</span>
+                <span class="nav-label">${group.label}</span>
+              </button>
+              ${hasChildren ? `<button class="nav-chevron-btn" data-toggle="${group.id}" aria-label="Desplegar ${group.label}">${chevronSvg}</button>` : ""}
+            </div>
+            ${hasChildren ? `
+              <div class="nav-children">
+                ${group.children.map(child => `
+                  <div class="nav-item-row ${child.id === activeId ? "active" : ""}">
+                    <button class="nav-link" data-page="${child.id}">
+                      <span class="nav-emoji">${child.emoji}</span>
+                      <span class="nav-label">${child.label}</span>
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPage(pageId) {
+      const page = PAGES[pageId] || PAGES["bienvenida"];
+      ensureParentOpen(pageId);
+      renderSidebar(pageId);
+
+      document.title = `${page.title} — ${SITE_CONFIG.serverName}`;
+      breadcrumbEl.textContent = page.section;
+      pageEmojiEl.textContent = page.emoji;
+      pageTitleEl.textContent = page.title;
+      pageLeadEl.textContent = page.lead;
+      pageBodyEl.innerHTML = page.body();
+
+      // Paginación Anterior / Siguiente
+      const idx = flatPages.indexOf(pageId);
+      const prevId = idx > 0 ? flatPages[idx - 1] : null;
+      const nextId = idx < flatPages.length - 1 ? flatPages[idx + 1] : null;
+
+      let footerHtml = "";
+      if (prevId && PAGES[prevId]) {
+        footerHtml += `
+          <a class="pager-card prev" href="#${prevId}">
+            <span class="pager-dir">← Anterior</span>
+            <span class="pager-title">${PAGES[prevId].emoji} ${PAGES[prevId].title}</span>
+          </a>
+        `;
+      }
+      if (nextId && PAGES[nextId]) {
+        footerHtml += `
+          <a class="pager-card next" href="#${nextId}">
+            <span class="pager-dir">Siguiente →</span>
+            <span class="pager-title">${PAGES[nextId].emoji} ${PAGES[nextId].title}</span>
+          </a>
+        `;
+      }
+      pageFooterEl.innerHTML = footerHtml;
+
+      // Botones de copiar dentro del contenido
+      pageBodyEl.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const val = btn.getAttribute("data-copy");
+          await copyText(val, `Copiado: ${val}`);
+          const prevLabel = btn.textContent;
+          btn.textContent = "¡Copiado!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = prevLabel;
+            btn.classList.remove("copied");
+          }, 1500);
+        });
+      });
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      closeMobileMenu();
+    }
+
+    // Eventos del menú lateral
+    sidebarNav.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("[data-toggle]");
+      if (toggleBtn) {
+        const gid = toggleBtn.getAttribute("data-toggle");
+        if (openGroups.has(gid)) openGroups.delete(gid);
+        else openGroups.add(gid);
+        renderSidebar(getCurrentPageId());
+        return;
+      }
+
+      const pageBtn = e.target.closest("[data-page]");
+      if (pageBtn) {
+        const pid = pageBtn.getAttribute("data-page");
+        window.location.hash = pid;
+      }
+    });
+
+    // Botón "Copiar link" del encabezado
+    document.getElementById("copyPageBtn").addEventListener("click", async () => {
+      const url = window.location.href;
+      await copyText(url, "Enlace de esta sección copiado");
+      const label = document.getElementById("copyPageLabel");
+      label.textContent = "¡Copiado!";
+      setTimeout(() => { label.textContent = "Copiar link"; }, 1600);
+    });
+
+    // Menú móvil
+    function openMobileMenu() {
+      sidebar.classList.add("open");
+      sidebarOverlay.classList.add("visible");
+    }
+    function closeMobileMenu() {
+      sidebar.classList.remove("open");
+      sidebarOverlay.classList.remove("visible");
+    }
+    document.getElementById("mobileMenuBtn").addEventListener("click", openMobileMenu);
+    sidebarOverlay.addEventListener("click", closeMobileMenu);
+
+    // Buscador (Ctrl+K)
+    const searchModal = document.getElementById("searchModal");
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+
+    function openSearch() {
+      searchModal.classList.add("open");
+      searchInput.value = "";
+      renderSearchResults("");
+      setTimeout(() => searchInput.focus(), 20);
+    }
+
+    function closeSearch() {
+      searchModal.classList.remove("open");
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const matches = flatPages
+        .map(id => ({ id, ...PAGES[id] }))
+        .filter(p => {
+          if (!q) return true;
+          const haystack = `${p.title} ${p.lead} ${p.section} ${p.keywords || ""}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="search-empty">No se encontraron secciones para "${query}".</div>`;
+        return;
+      }
+
+      searchResults.innerHTML = matches.map(p => `
+        <button class="search-result-item" data-search-page="${p.id}">
+          <span style="font-size:1.15rem">${p.emoji}</span>
+          <span>
+            <strong style="display:block;font-size:0.92rem;color:#fff">${p.title}</strong>
+            <span style="display:block;font-size:0.78rem;color:#8b92a1">${p.section}</span>
+          </span>
+        </button>
+      `).join("");
+    }
+
+    document.getElementById("openSearchBtn").addEventListener("click", openSearch);
+    document.getElementById("mobileSearchBtn").addEventListener("click", openSearch);
+    searchModal.addEventListener("click", (e) => {
+      if (e.target === searchModal) closeSearch();
+      const item = e.target.closest("[data-search-page]");
+      if (item) {
+        window.location.hash = item.getAttribute("data-search-page");
+        closeSearch();
+      }
+    });
+    searchInput.addEventListener("input", () => renderSearchResults(searchInput.value));
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (searchModal.classList.contains("open")) closeSearch();
+        else openSearch();
+      } else if (e.key === "Escape" && searchModal.classList.contains("open")) {
+        closeSearch();
+      }
+    });
+
+    // Estado del servidor en vivo (API gratuita de mcsrvstat.us)
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const statusPlayers = document.getElementById("statusPlayers");
+
+    document.getElementById("serverStatusPill").addEventListener("click", () => {
+      copyText(SITE_CONFIG.serverIp, `IP copiada: ${SITE_CONFIG.serverIp}`);
+    });
+
+    async function fetchServerStatus() {
+      try {
+        const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(SITE_CONFIG.serverIp)}`);
+        if (!res.ok) throw new Error("HTTP error");
+        const data = await res.json();
+        if (data && data.online) {
+          const online = data.players?.online ?? 0;
+          const max = data.players?.max ?? 100;
+          statusDot.className = "status-dot online";
+          statusText.textContent = "Servidor en línea";
+          statusPlayers.textContent = `${online}/${max}`;
+        } else {
+          statusDot.className = "status-dot offline";
+          statusText.textContent = "Fuera de línea";
+          statusPlayers.textContent = "0";
+        }
+      } catch {
+        statusDot.className = "status-dot";
+        statusText.textContent = SITE_CONFIG.serverIp;
+        statusPlayers.textContent = "IP";
+      }
+    }
+
+    // Inicializar
+    window.addEventListener("hashchange", () => renderPage(getCurrentPageId()));
+    renderPage(getCurrentPageId());
+    fetchServerStatus();
+    setInterval(fetchServerStatus, 60000);
+  </script>
+</body>
+</html>
