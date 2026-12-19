@@ -1,1 +1,121 @@
+{
+  "config": {
+    "serverName": "TierraMinoki",
+    "subtitle": "100% Gratis · Cross-Play",
+    "serverIp": "TierraMinoki.rialonz.com",
+    "bedrockPort": "25582",
+    "discordInvite": "https://discord.gg/TU-INVITACION"
+  },
+  "nav": [
+    {
+      "id": "bienvenida",
+      "label": "Inicio",
+      "title": "Bienvenido a TierraMinoki",
+      "emoji": "🏡",
+      "lead": "Un servidor de Minecraft Survival 100% gratis pensado como punto de reunión: como tener una Xbox en tu casa e invitar a todo tu barrio a jugar, sin importar si tus amigos invitan a sus propios amigos.",
+      "file": "docs/bienvenida.md",
+      "keywords": "inicio bienvenida gratis xbox barrio amigos ip conectar crossplay",
+      "defaultOpen": true,
+      "children": [
+        {
+          "id": "como-entrar",
+          "label": "Entrando a TierraMinoki",
+          "emoji": "😊",
+          "lead": "Puedes jugar con tus amigos sin importar si están en PC (Java o Bedrock), Android, iPhone o iPad. Todos comparten exactamente el mismo mundo.",
+          "file": "docs/como-entrar.md",
+          "keywords": "conectar ip puerto 25582 iphone ios ipad android bedrock java floodgate entrar"
+        },
+        {
+          "id": "herramientas",
+          "label": "Herramientas útiles",
+          "emoji": "⚙️",
+          "lead": "Comandos prácticos y extras que tienes disponibles gratis desde tu primer minuto en el servidor.",
+          "file": "docs/herramientas.md",
+          "keywords": "comandos home sethome tpa spawn voice chat voz tumbas graves cuadros imageframe"
+        }
+      ]
+    },
+    {
+      "id": "comunidades",
+      "label": "Comunidades y Amigos",
+      "emoji": "🎮",
+      "lead": "TierraMinoki no es un servidor cerrado ni comercial: es un punto de encuentro abierto para que distintos grupos de amigos y comunidades convivan en el mismo mundo.",
+      "file": "docs/comunidades.md",
+      "keywords": "comunidades amigos barrio xbox gratis invitar grupo clan pueblo",
+      "defaultOpen": true,
+      "children": [
+        {
+          "id": "faq",
+          "label": "Preguntas Frecuentes",
+          "emoji": "💬",
+          "lead": "Dudas comunes que suelen tener los jugadores nuevos antes o justo después de entrar.",
+          "file": "docs/faq.md",
+          "keywords": "faq preguntas frecuentes dudas gratis premium celular iphone perder cosas"
+        }
+      ]
+    },
+    {
+      "id": "seguridad",
+      "label": "Seguridad",
+      "title": "Seguridad de tu cuenta y tus cosas",
+      "emoji": "⚠️",
+      "lead": "Cuidar tu cuenta toma 10 segundos y evita dolores de cabeza con tus construcciones e inventario.",
+      "file": "docs/seguridad.md",
+      "keywords": "seguridad contraseña register login authme robo grifeo coreprotect proteger"
+    },
+    {
+      "id": "reglas-hub",
+      "label": "Entendiendo las reglas",
+      "emoji": "🚨",
+      "lead": "Es importante que entiendas cómo funcionan las reglas del servidor, quién conforma el Staff y cómo cuidamos la convivencia entre todos los grupos.",
+      "file": "docs/reglas-hub.md",
+      "keywords": "reglas reglamento staff soporte convivencia normas",
+      "defaultOpen": true,
+      "children": [
+        {
+          "id": "reglamento",
+          "label": "Reglamento del servidor",
+          "emoji": "📕",
+          "lead": "Reglas cortas, claras y directas para que cualquier grupo que llegue pueda jugar a gusto sin dramas.",
+          "file": "docs/reglamento.md",
+          "keywords": "reglamento normas prohibido hacks xray grifeo robo pvp spam lag ban"
+        },
+        {
+          "id": "staff",
+          "label": "Staff y Soporte",
+          "emoji": "👥",
+          "lead": "Quién se encarga de mantener el servidor encendido, estable y en paz, y cómo contactarnos cuando necesites apoyo.",
+          "file": "docs/staff.md",
+          "keywords": "staff admin moderadores contacto discord ayuda soporte"
+        }
+      ]
+    },
+    {
+      "id": "economia",
+      "label": "Economía del servidor",
+      "title": "Economía y Banco Minoki",
+      "emoji": "🪙",
+      "lead": "Todo el dinero de TierraMinoki se gana y circula jugando. Contamos con sistema bancario y billetes/monedas físicas para comerciar entre jugadores y comunidades.",
+      "file": "docs/economia.md",
+      "keywords": "economia banco minoki dinero billetes monedas transferir retirar fajo comision comercio"
+    },
+    {
+      "id": "skins",
+      "label": "Skins",
+      "title": "Skins y Personalización",
+      "emoji": "👕",
+      "lead": "Luce tu estilo dentro del servidor tanto si entras desde Java como desde Bedrock.",
+      "file": "docs/skins.md",
+      "keywords": "skins apariencia personalizar bedrock java personaje"
+    },
+    {
+      "id": "survival",
+      "label": "Survival y Extras",
+      "emoji": "🪓",
+      "lead": "Un survival clásico mejorado con detalles cómodos para que jugar en grupo sea más fluido sin perder la esencia de Minecraft.",
+      "file": "docs/survival.md",
+      "keywords": "survival mecanicas mundo protecciones eventos explorar jugar"
+    }
+  ]
+}
 
